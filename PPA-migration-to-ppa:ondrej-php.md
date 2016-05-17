@@ -26,6 +26,8 @@ If you have defined more FPM pools, you need to copy the old configuration to th
     # restart PHP 5.6 FPM to read the new configuration
     sudo service php5.6-fpm restart
 
+**Compatibility php5-* packages**
+
 Now if you want to remove the old packages, you might run into some problems as there might be packages that require old php5* names, you might want to add `ppa:ondrej/php5-compat` that provide thin layer of compatibility packages that map `php5-<foo>` to `php5.6-<foo>` for main php5* packages:
 
     sudo add-apt-repository ppa:ondrej/php5
@@ -40,3 +42,12 @@ After updating the main PHP packages, you might want to lookup rest of the `php5
     apt-get install php-memcached # for php5-memcached
 
 I'll prepare an update to php5-compat repo, that will make this mappings automatically.
+
+**Explaining php-pear dependency**
+
+`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.0.  Installing `php-cli` pulls `php7.0-cli` that will install `/usr/bin/php7.0` and registers it as alternative with highest (`70`) priority to provide `/usr/bin/php`.
+
+Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts locally using command line.  I could recommend two approaches:
+
+1. Rewriting those scripts to specify required version, e.g. changing `php <script>` to `php5.6 <script>`, or
+2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version: a) switch to specific version `update-alternatives --set php /usr/bin/php5.6` or b) `update-alternatives --config php` configure the version by hand 
