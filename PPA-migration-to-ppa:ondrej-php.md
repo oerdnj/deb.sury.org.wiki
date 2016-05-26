@@ -5,8 +5,8 @@ The old `php5-*` packages are coinstallable with the new `phpX.Y-*` scheme, so t
 You need to install new `libapache2-mod-phpX.Y` packages and then disable the old php5, and enable new versioned module, f.e. for PHP 5.6:
 
     sudo apt-get install libapache2-mod-php5.6
-    sudo phpdismod php5
-    sudo phpenmod php5.6
+    sudo a2dismod php5
+    sudo a2enmod php5.6
 
 **NGINX/Apache 2.4 with PHP-FPM**
 
