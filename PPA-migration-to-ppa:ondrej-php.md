@@ -30,7 +30,7 @@ If you have defined more FPM pools, you need to copy the old configuration to th
 
 Now if you want to remove the old packages, you might run into some problems as there might be packages that require old php5* names, you might want to add `ppa:ondrej/php5-compat` that provide thin layer of compatibility packages that map `php5-<foo>` to `php5.6-<foo>` for main php5* packages:
 
-    sudo add-apt-repository ppa:ondrej/php5
+    sudo add-apt-repository ppa:ondrej/php5-compat
     sudo apt-get update
     sudo apt-get dist-upgrade
 
