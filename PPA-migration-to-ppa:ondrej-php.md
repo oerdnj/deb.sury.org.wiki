@@ -1,5 +1,10 @@
 The old `php5-*` packages are coinstallable with the new `phpX.Y-*` scheme, so the first thing you need to do is to install and enable new packages:
 
+If you haven't already add the new PPA:
+
+    sudo add-apt-repository ppa:ondrej/php
+    sudo apt-get update
+
 **Apache 2.4**
 
 You need to install new `libapache2-mod-phpX.Y` packages and then disable the old php5, and enable new versioned module, f.e. for PHP 5.6:
@@ -7,6 +12,7 @@ You need to install new `libapache2-mod-phpX.Y` packages and then disable the ol
     sudo apt-get install libapache2-mod-php5.6
     sudo a2dismod php5
     sudo a2enmod php5.6
+    sudo service apache2 restart # You don't want to do this until you've run the compatibility install below
 
 **NGINX/Apache 2.4 with PHP-FPM**
 
@@ -42,6 +48,12 @@ After updating the main PHP packages, you might want to lookup rest of the `php5
     apt-get install php-memcached # for php5-memcached
 
 I'll prepare an update to php5-compat repo, that will make this mappings automatically.
+
+You can check all your currently installed PHP5 packages with:
+
+    dpkg --get-selections | grep -v deinstall | grep php5
+
+At some point, you may wish to remove the old ppa.  This can be done with ``sudo add-apt-repository --remove ppa:ondrej/php5-5.6``.
 
 **Explaining php-pear dependency**
 
