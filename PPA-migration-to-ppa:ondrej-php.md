@@ -14,23 +14,37 @@ You need to install new `libapache2-mod-phpX.Y` packages and then disable the ol
     sudo a2enmod php5.6
     sudo service apache2 restart # You don't want to do this until you've run the compatibility install below
 
+(Optional) And uninstall old PHP 5 packages
+
+    # uninstall old php5 packages
+    sudo apt-get --purge remove php5-common
+
 **NGINX/Apache 2.4 with PHP-FPM**
 
 This is even more straightforward, just install `phpX.Y-fpm` and change the socket path in your webserver configuration to `/run/php/phpX.Y-fpm.sock` and copy the old configuration, f.e. for PHP 5.6:
 
     sudo apt-get install php5.6-fpm
     # now change the socket path in your nginx/apache2 configuration
+    # from (/var)/run/php5-fpm.sock to /run/php/php5-fpm.sock
     # and restart the server
 
-If you have defined more FPM pools, you need to copy the old configuration to the new path, again for PHP 5.6:
+(Optional) If you have defined more FPM pools, you need to copy the old configuration to the new path.
 
-    # keep the new www.conf
-    sudo mv /etc/php/5.6/fpm/pool.d/www.conf /etc/php/5.6/fpm/pool.d/www-5.6.conf
-    # copy the old configuration to the new path
+    # stop old PHP 5 FPM
+    sudo service php5-fpm stop
+    # copy the old configuration from /etc/php5/fpm/pool.d/ to /etc/php/5.6/fpm/pool.d/
+    # except www.conf
+    sudo mv /etc/php5/fpm/pool.d/www.conf /etc/php5/fpm/pool.d/www.conf.bak
     sudo cp /etc/php5/fpm/pool.d/* /etc/php/5.6/fpm/pool.d/
-    sudo update-rc.d php5-fpm disable # or uninstall php5-fpm package
+    # disable old PHP 5 FPM
+    sudo update-rc.d php5-fpm disable
     # restart PHP 5.6 FPM to read the new configuration
     sudo service php5.6-fpm restart
+
+(Optional) And uninstall old PHP 5 packages
+
+    # uninstall old php5 packages
+    sudo apt-get --purge remove php5-common
 
 **Compatibility php5-* packages**
 
