@@ -25,7 +25,7 @@ This is even more straightforward, just install `phpX.Y-fpm` and change the sock
 
     sudo apt-get install php5.6-fpm
     # now change the socket path in your nginx/apache2 configuration
-    # from (/var)/run/php5-fpm.sock to /run/php/php5-fpm.sock
+    # from (/var)/run/php5-fpm.sock to /run/php/php5.6-fpm.sock
     # and restart the server
 
 (Optional) If you have defined more FPM pools, you need to copy the old configuration to the new path.
