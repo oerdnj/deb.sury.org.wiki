@@ -77,3 +77,10 @@ Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts 
 
 1. Rewriting those scripts to specify required version, e.g. changing `php <script>` to `php5.6 <script>`, or
 2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version: a) switch to specific version `update-alternatives --set php /usr/bin/php5.6` or b) `update-alternatives --config php` configure the version by hand 
+
+**Why is `php7.0-cli` always installed?**
+
+There are two possible causes:
+
+1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.5 or PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
+2. The real packages has always precedence over virtual.  Thus although `php5.6-json` Provides `php-json`, the real `php-json` package is pulled by default.  This might happen when installing `php-memcached` package that Depends (has to depend) on `php-json`.  The workaround is to explicitly list the package providing virtual `php-json`, e.g. for PHP 5.6 you need to type: `apt-get install php5.6-json php-memcached`.
