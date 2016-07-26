@@ -85,7 +85,7 @@ There are two possible causes:
 1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.5 or PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
 2. The real packages has always precedence over virtual.  Thus although `php5.6-json` Provides `php-json`, the real `php-json` package is pulled by default.  This might happen when installing `php-memcached` package that Depends (has to depend) on `php-json`.  The workaround is to explicitly list the package providing virtual `php-json`, e.g. for PHP 5.6 you need to type: `apt-get install php5.6-json php-memcached`.
 
-**Why installing `php7.0` also installs `libapache2-mod-php7.0`?
+**Why installing `php7.0` also installs `libapache2-mod-php7.0`?**
 
 TL;DR: `apt-get install php7.0 php7.0-fpm` or `apt-get install php php-fpm`.
 
