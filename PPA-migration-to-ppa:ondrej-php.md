@@ -84,3 +84,9 @@ There are two possible causes:
 
 1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.5 or PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
 2. The real packages has always precedence over virtual.  Thus although `php5.6-json` Provides `php-json`, the real `php-json` package is pulled by default.  This might happen when installing `php-memcached` package that Depends (has to depend) on `php-json`.  The workaround is to explicitly list the package providing virtual `php-json`, e.g. for PHP 5.6 you need to type: `apt-get install php5.6-json php-memcached`.
+
+**Why installing `php7.0` also installs `libapache2-mod-php7.0`?
+
+TL;DR: `apt-get install php7.0 php7.0-fpm` or `apt-get install php php-fpm`.
+
+The `php7.0` package depends on one of the available web SAPIs (`libapache2-mod-php7.0 | php7.0-fpm | php7.0-cgi`).  The APT dependency resolver installs the first listed package if the dependency is not satisfied by different package.  Therefore if you required different web SAPI (f.e. FPM), you must explicitly list it as a package to be installed, e.g. instead of `apt-get install php` you need to run `apt-get install php php-fpm`.  If you require specific PHP version you need to use versioned package names, e.g. `apt-get install php5.6 php5.6-fpm`.  Or just install the specific web SAPI without the dummy dependency package, e.g. to install PHP 7.1 FPM SAPI you need to run `apt-get install php7.1-fpm`.
