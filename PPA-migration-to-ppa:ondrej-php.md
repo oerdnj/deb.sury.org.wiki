@@ -5,7 +5,7 @@ If you haven't already add the new PPA:
     sudo add-apt-repository ppa:ondrej/php
     sudo apt-get update
 
-**Apache 2.4**
+## Apache 2.4
 
 You need to install new `libapache2-mod-phpX.Y` packages and then disable the old php5, and enable new versioned module, f.e. for PHP 5.6:
 
@@ -19,7 +19,7 @@ You need to install new `libapache2-mod-phpX.Y` packages and then disable the ol
     # uninstall old php5 packages
     sudo apt-get --purge remove php5-common
 
-**NGINX/Apache 2.4 with PHP-FPM**
+## NGINX/Apache 2.4 with PHP-FPM
 
 This is even more straightforward, just install `phpX.Y-fpm` and change the socket path in your webserver configuration to `/run/php/phpX.Y-fpm.sock` and copy the old configuration, f.e. for PHP 5.6:
 
@@ -46,7 +46,7 @@ This is even more straightforward, just install `phpX.Y-fpm` and change the sock
     # uninstall old php5 packages
     sudo apt-get --purge remove php5-common
 
-**Compatibility php5-* packages**
+## Compatibility php5-* packages
 
 Now if you want to remove the old packages, you might run into some problems as there might be packages that require old php5* names, you might want to add `ppa:ondrej/php5-compat` that provide thin layer of compatibility packages that map `php5-<foo>` to `php5.6-<foo>` for main php5* packages:
 
@@ -69,7 +69,7 @@ You can check all your currently installed PHP5 packages with:
 
 At some point, you may wish to remove the old ppa.  This can be done with ``sudo add-apt-repository --remove ppa:ondrej/php5-5.6``.
 
-**Explaining php-pear dependency**
+## Explaining php-pear dependency
 
 `php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.0.  Installing `php-cli` pulls `php7.0-cli` that will install `/usr/bin/php7.0` and registers it as alternative with highest (`70`) priority to provide `/usr/bin/php`.
 
@@ -78,14 +78,14 @@ Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts 
 1. Rewriting those scripts to specify required version, e.g. changing `php <script>` to `php5.6 <script>`, or
 2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version: a) switch to specific version `update-alternatives --set php /usr/bin/php5.6` or b) `update-alternatives --config php` configure the version by hand 
 
-**Why is `php7.0-cli` always installed?**
+## Why is `php7.0-cli` always installed?
 
 There are two possible causes:
 
 1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.5 or PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
 2. The real packages has always precedence over virtual.  Thus although `php5.6-json` Provides `php-json`, the real `php-json` package is pulled by default.  This might happen when installing `php-memcached` package that Depends (has to depend) on `php-json`.  The workaround is to explicitly list the package providing virtual `php-json`, e.g. for PHP 5.6 you need to type: `apt-get install php5.6-json php-memcached`.
 
-**Why installing `php7.0` also installs `libapache2-mod-php7.0`?**
+## Why installing `php7.0` also installs `libapache2-mod-php7.0`?
 
 TL;DR: `apt-get install php7.0 php7.0-fpm` or `apt-get install php php-fpm`.
 
