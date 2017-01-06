@@ -48,7 +48,7 @@ This is even more straightforward, just install `phpX.Y-fpm` and change the sock
 
 ## Compatibility php5-* packages
 
-Now if you want to remove the old packages, you might run into some problems as there might be packages that require old php5* names (e.g. phpmyadmin on 14.04), you might want to add `ppa:ondrej/php5-compat` that provide thin layer of compatibility packages that map `php5-<foo>` to `php5.6-<foo>` for main php5* packages:
+Now if you want to remove the old packages, you might run into some problems as there might be packages that require old php5* names (e.g. `phpmyadmin` on 14.04), you might want to add `ppa:ondrej/php5-compat` that provide thin layer of compatibility packages that map `php5-<foo>` to `php5.6-<foo>` for main php5* packages:
 
     sudo add-apt-repository ppa:ondrej/php5-compat
     sudo apt-get update
