@@ -71,22 +71,22 @@ At some point, you may wish to remove the old ppa.  This can be done with ``sudo
 
 ## Explaining php-pear dependency
 
-`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.0.  Installing `php-cli` pulls `php7.0-cli` that will install `/usr/bin/php7.0` and registers it as alternative with highest (`70`) priority to provide `/usr/bin/php`.
+`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.1.  Installing `php-cli` pulls `php7.1-cli` that will install `/usr/bin/php7.1` and registers it as alternative with highest (`71`) priority to provide `/usr/bin/php`.
 
 Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts locally using command line.  I could recommend two approaches:
 
 1. Rewriting those scripts to specify required version, e.g. changing `php <script>` to `php5.6 <script>`, or
 2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version: a) switch to specific version `update-alternatives --set php /usr/bin/php5.6` or b) `update-alternatives --config php` configure the version by hand 
 
-## Why is `php7.0-cli` always installed?
+## Why is `php7.1-cli` always installed?
 
 There are two possible causes:
 
 1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.5 or PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
 2. The real packages has always precedence over virtual.  Thus although `php5.6-json` Provides `php-json`, the real `php-json` package is pulled by default.  This might happen when installing `php-memcached` package that Depends (has to depend) on `php-json`.  The workaround is to explicitly list the package providing virtual `php-json`, e.g. for PHP 5.6 you need to type: `apt-get install php5.6-json php-memcached`.
 
-## Why does installing `php7.0` also install `libapache2-mod-php7.0`?
+## Why does installing `php7.1` also install `libapache2-mod-php7.1`?
 
-TL;DR: `apt-get install php7.0 php7.0-fpm` or `apt-get install php php-fpm`.
+TL;DR: `apt-get install php7.1 php7.1-fpm` or `apt-get install php php-fpm`.
 
-The `php7.0` package depends on one of the available web SAPIs (`libapache2-mod-php7.0 | php7.0-fpm | php7.0-cgi`).  The APT dependency resolver installs the first listed package if the dependency is not satisfied by different package.  Therefore if you required different web SAPI (f.e. FPM), you must explicitly list it as a package to be installed, e.g. instead of `apt-get install php` you need to run `apt-get install php php-fpm`.  If you require specific PHP version you need to use versioned package names, e.g. `apt-get install php5.6 php5.6-fpm`.  Or just install the specific web SAPI without the dummy dependency package, e.g. to install PHP 7.1 FPM SAPI you need to run `apt-get install php7.1-fpm`.
+The `php7.1` package depends on one of the available web SAPIs (`libapache2-mod-php7.1 | php7.1-fpm | php7.1-cgi`).  The APT dependency resolver installs the first listed package if the dependency is not satisfied by different package.  Therefore if you required different web SAPI (f.e. FPM), you must explicitly list it as a package to be installed, e.g. instead of `apt-get install php` you need to run `apt-get install php php-fpm`.  If you require specific PHP version you need to use versioned package names, e.g. `apt-get install php5.6 php5.6-fpm`.  Or just install the specific web SAPI without the dummy dependency package, e.g. to install PHP 7.1 FPM SAPI you need to run `apt-get install php7.0-fpm`.
