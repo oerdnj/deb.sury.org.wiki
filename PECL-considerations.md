@@ -11,7 +11,7 @@ update-alternatives --set phpize /usr/bin/phpize5.5
 ```
 
 ## PECL
-No you can run the installation
+Now you can run the installation
 
 ```
 pecl install mongodb
