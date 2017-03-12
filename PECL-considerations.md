@@ -18,12 +18,12 @@ pecl install mongodb
 ```
 
 ## After the installation
-Since you just switched your default PHP version you might just to go back to your real default you probably had before, lets say PHP7
+Since you just switched your default PHP version you might just to go back to your real default you probably had before, let's say PHP7
 
 ```
 update-alternatives --set php /usr/bin/php7.0
-update-alternatives --set php-config /usr/bin/php-configphp7.0
-update-alternatives --set phpize /usr/bin/phpizephp7.0
+update-alternatives --set php-config /usr/bin/php-config7.0
+update-alternatives --set phpize /usr/bin/phpize7.0
 ```
 
 ## Alternatives
