@@ -1,8 +1,9 @@
 Welcome to the deb.sury.org wiki, under active development (see [#282](https://github.com/oerdnj/deb.sury.org/issues/282)).
 
-### PPA
+### Basic Usage
 
-* [PPA Migration](https://github.com/oerdnj/deb.sury.org/wiki/PPA-migration-to-ppa:ondrej-php)
+* [PPA Migration](PPA-Migration)
+* [Multiple Versions](Managing-Multiple-PHP-Versions)
 
 ### PECL
 
@@ -10,4 +11,4 @@ Welcome to the deb.sury.org wiki, under active development (see [#282](https://g
 
 ### Debugging
 
-* [Debugging symbols](https://github.com/oerdnj/deb.sury.org/wiki/Debugging-symbols)
+* [Debugging symbols](Debugging-symbols)
