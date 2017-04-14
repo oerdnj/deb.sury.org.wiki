@@ -1,14 +1,14 @@
 Welcome to the deb.sury.org wiki, under active development (see [#282](https://github.com/oerdnj/deb.sury.org/issues/282)).
 
-### Basic Usage
+## Installation
 
 * [PPA Migration](PPA-Migration)
-* [Multiple Versions](Managing-Multiple-PHP-Versions)
+* [Compile PECL Modules](PECL-considerations)
 
-### PECL
+## Usage
 
-* [How to manually compile PECL modules](PECL-considerations)
+* [Managing Multiple Versions](Managing-Multiple-PHP-Versions)
 
-### Debugging
+## Advanced
 
-* [Debugging symbols](Debugging-symbols)
+* [Debugging Symbols](Debugging-symbols)
