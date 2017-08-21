@@ -2,7 +2,7 @@ The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) person
 
 ## Installation
 
-Running the following will install the CLI SAPA of all available PHP versions:
+Running the following will install the CLI SAPI of all available PHP versions:
 
 ```bash
 sudo apt install php5.6-cli php7.0-cli php7.1-cli
