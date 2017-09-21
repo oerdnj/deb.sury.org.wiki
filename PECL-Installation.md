@@ -1,5 +1,5 @@
 # Handling PECL on multiple PHP-version environments
-When you have e.g. php7.0 / php5.5 installed and someone you want to install any PECL packages you must be aware, that you need to switch the alternatives before you start compiling:
+When you have e.g. php7.0 / php5.5 installed and you want to install any PECL packages you must be aware, that you need to switch the alternatives before you start compiling:
 
 ## Preparations
 Before you run any pecl command, you switch your PHP version to the version you want the PECL module to be installed for. Lets say we pick php5.5
