@@ -2,7 +2,7 @@ Welcome to the deb.sury.org wiki, under active development (see [#282](https://g
 
 ## Installation
 
-* [PPA Migration](PPA-Migration)
+* [Frequently Asked Questions](Frequently-Asked-Questions)
 * [Compile PECL Modules](PECL-Installation)
 
 ## Usage
