@@ -1,16 +1,16 @@
-The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) personal package archive allows the installation of multiple PHP versions simultaneously; this currently includes PHP `5.6`, `7.0`, and `7.1`. With so many different versions of PHP, how do you call the one you want on a per-script basis, and how do you set one of them as your default? Let's find out!
+The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) personal package archive allows the installation of multiple PHP versions simultaneously; this currently includes PHP `5.6`, `7.0`, `7.1`, `7.2`, and `7.3`. With so many different versions of PHP, how do you call the one you want on a per-script basis, and how do you set one of them as your default? Let's find out!
 
 ## Installation
 
 Running the following will install the CLI SAPI of all available PHP versions:
 
 ```bash
-sudo apt install php5.6-cli php7.0-cli php7.1-cli
+sudo apt install php5.6-cli php7.0-cli php7.1-cli php7.2-cli php7.3-cli
 ```
 
 ## Calling Specific Versions
 
-Whenever a version of PHP is installed, its executable is available at `/usr/bin/php[version]`. For example, to explicitly call version `7.1` of PHP, you could call `/usr/bin/php7.1`, or more simply just `php7.1`.
+Whenever a version of PHP is installed, its executable is available at `/usr/bin/php[version]`. For example, to explicitly call version `7.3` of PHP, you could call `/usr/bin/php7.3`, or more simply just `php7.3`.
 
 ## Setting Global Defaults
 
