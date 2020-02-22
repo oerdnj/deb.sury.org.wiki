@@ -1,88 +1,104 @@
-The old `php5-*` packages are coinstallable with the new `phpX.Y-*` scheme, so the first thing you need to do is to install and enable new packages:
+## Where to get news about the DEB.SURY.ORG repository and packages:
 
-If you haven't already add the new PPA:
+* [DEB.SURY.ORG](https://twitter.com/debsuryorg) on Twitter
+* [Ondřej Surý](https://www.patreon.com/oerdnj/posts) on Patreon
 
-    sudo add-apt-repository ppa:ondrej/php
-    sudo apt-get update
+Generally, I do respond on both channels, but if you have anything more complicated than 140 characters (I know 280...), please open an issue in the issue tracker here.
 
-## Apache 2.4
+## Code of Conduct
 
-You need to install new `libapache2-mod-phpX.Y` packages and then disable the old php5, and enable new versioned module, f.e. for PHP 5.6:
+Generally, a [Contributor Covenant Code of Conduct](https://www.contributor-covenant.org/version/2/0/code_of_conduct/) applies here.  Remember, I do this entirely on my free time and without any expectations from the users except of being polite to me and each other.  This is the only warning you will get and if you are [rude](https://twitter.com/oerdnj/status/1223583649020481536) towards me I will block you and most probably send you to fiery hell.  I don't **own** you anything.  That said, I must also say that most of the users and community around DEB.SURY.ORG are amazing people and [I love you](https://youtu.be/8Xq613zdjF4), but [I don't need you](https://youtu.be/df37unclIKs) :).
 
-    sudo apt-get install libapache2-mod-php5.6
-    sudo a2dismod php5
-    sudo a2enmod php5.6
-    sudo service apache2 restart # You don't want to do this until you've run the compatibility install below
+## How to support this repository:
 
-(Optional) And uninstall old PHP 5 packages
+* [Ondřej Surý](https://www.patreon.com/oerdnj) on Patreon
+* Donate on (PayPal)[https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=ondrej%40sury%2eorg&lc=CZ&item_name=DEB%2eSURY%2eORG&item_number=DEB%2eSURY%2eORG&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted)
+* Contact me for special requests (invoices, etc.)
 
-    # uninstall old php5 packages
-    sudo apt-get --purge remove php5-common
+## How to enable the DEB.SURY.ORG repository:
+
+### Ubuntu
+
+    sudo LC_ALL=C.UTF-8 add-apt-repository ppa:ondrej/php
+    sudo apt update
+
+### Debian
+
+    curl -sSL https://packages.sury.org/php/README.txt | sudo bash -x
+    sudo apt update
+
+## Supported distributions
+
+Generally, the packages for releases that reach End-Of-Life are removed very shortly, usually with the next package update.  Development releases are not supported, the packages are usually built shortly after the distribution first stable release.
+
+Anything not listed here is not supported.  It might or might not work.
+
+### Ubuntu
+
+All releases during a [Standard Support](https://wiki.ubuntu.com/Releases).  Releases like [Ubuntu Trusty (14.04)](https://www.patreon.com/posts/private-ubuntu-30596045) that are covered only by [Extended Security Maintenance](https://wiki.ubuntu.com/Releases) are specifically not supported.
+
+### Debian
+
+Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are supported.
+
+## Is systemd required?
+
+Only `systemd` package is required for `systemd-tmpfiles` binary.  Installing [systemd](https://packages.debian.org/unstable/systemd) package on the system has no effect as it does not replace `/sbin/init` and it makes the tools from `systemd` suite available to packages. This does not switch your `/sbin/init` to `systemd` (that's [systemd-sysv](https://packages.debian.org/unstable/systemd) job) nor it does start any extra services.
+
+I don’t believe extra 14MB makes a difference for systems with web server, PHP and usually a database.
+
+Be aware that using `apt --install-recommends` (default) might pull `systemd-sysv` package by default.  You can either install `systemd` with `apt install --no-install-recommends systemd` or use [APT Pinning](https://wiki.debian.org/AptConfiguration) to prevent `systemd-sysv` from installing.
+
+### But I don't want to...
+
+If you want to go extra length because of your beliefs that `systemd` is source of all evil, it should be you who does the extra work.  Feel free to experiment with [equivs](https://packages.debian.org/unstable/equivs) package and providing `systemd-tmpfiles` shim via symlink to `opentmpfiles-tmpfiles` from [opentmpfiles](https://packages.debian.org/unstable/opentmpfiles) package.
+
+## Repository mirroring
+
+The Debian repository is cached by Cloudflare, it saves me quite a lot of money.  Please don't mangle with **No-Cache** headers.  If you want to mirror the repository, please properly use [rsync](https://www.patreon.com/posts/use-rsync-luke-32563640) (<-- really read this) to minimize the traffic.  Using [debmirror](http://tracker.debian.org/debmirror) that use rsync as backend protocol and it can minimize the architectures mirrored is strongly recommended.  Mirorring armhf, arm64 or i386 packages when all you need is amd64 package is waste of money, electricity and bandwidth.
 
 ## NGINX/Apache 2.4 with PHP-FPM
 
-This is even more straightforward, just install `phpX.Y-fpm` and change the socket path in your webserver configuration to `/run/php/phpX.Y-fpm.sock` and copy the old configuration, f.e. for PHP 5.6:
+This is even more straightforward, just install `phpX.Y-fpm` and change the socket path in your webserver configuration to `/run/php/php-fpm.sock` and copy the old configuration, f.e. for PHP 7.4:
 
-    sudo apt-get install php5.6-fpm
+    sudo apt-get install php7.4-fpm
     # now change the socket path in your nginx/apache2 configuration
-    # from (/var)/run/php5-fpm.sock to /run/php/php5.6-fpm.sock
+    # from /run/php/php7.3-fpm.sock to /run/php/php7.4-fpm.sock
+    # or (optionally) use generic /run/php/php-fpm.sock that is symlink to highest PHP FPM version available
     # and restart the server
 
 (Optional) If you have defined more FPM pools, you need to copy the old configuration to the new path.
 
-    # stop old PHP 5 FPM
-    sudo service php5-fpm stop
-    # copy the old configuration from /etc/php5/fpm/pool.d/ to /etc/php/5.6/fpm/pool.d/
+    # stop old PHP 7.3 FPM
+    sudo service php7.3-fpm stop
+    # copy the old configuration from /etc/php/7.3/fpm/pool.d/ to /etc/php/7.4/fpm/pool.d/
     # except www.conf
-    sudo mv /etc/php5/fpm/pool.d/www.conf /etc/php5/fpm/pool.d/www.conf.bak
-    sudo cp /etc/php5/fpm/pool.d/* /etc/php/5.6/fpm/pool.d/
-    # disable old PHP 5 FPM
-    sudo update-rc.d php5-fpm disable
-    # restart PHP 5.6 FPM to read the new configuration
-    sudo service php5.6-fpm restart
+    sudo mv /etc/php/7.3/fpm/pool.d/www.conf /etc/php7.3/fpm/pool.d/www.conf.bak
+    sudo cp /etc/php/7.3/fpm/pool.d/* /etc/php/7.4/fpm/pool.d/
+    # disable old PHP 7.3 FPM
+    sudo update-rc.d php7.3-fpm disable
+    # restart PHP 7.4 FPM to read the new configuration
+    sudo service php7.4-fpm restart
 
-(Optional) And uninstall old PHP 5 packages
+(Optional) And uninstall old PHP 7.3 packages
 
-    # uninstall old php5 packages
-    sudo apt-get --purge remove php5-common
-
-## Compatibility php5-* packages
-
-Now if you want to remove the old packages, you might run into some problems as there might be packages that require old php5* names (e.g. `phpmyadmin` on 14.04), you might want to add `ppa:ondrej/php5-compat` that provide thin layer of compatibility packages that map `php5-<foo>` to `php5.6-<foo>` for main php5* packages:
-
-    sudo add-apt-repository ppa:ondrej/php5-compat
-    sudo apt-get update
-    sudo apt-get dist-upgrade
-
-Definitely try this first in **non-production** environment!  The good side is that this keeps the old configuration in `/etc/php5` untouched, so you can migrate the old settings.
-
-After updating the main PHP packages, you might want to lookup rest of the `php5-*` packages and install their equivalent, e.g.
-
-    apt-get install php-apcu # for php5-apcu
-    apt-get install php-memcached # for php5-memcached
-
-I'll prepare an update to php5-compat repo, that will make this mappings automatically.
-
-You can check all your currently installed PHP5 packages with:
-
-    dpkg --get-selections | grep -v deinstall | grep php5
-
-At some point, you may wish to remove the old ppa.  This can be done with ``sudo add-apt-repository --remove ppa:ondrej/php5-5.6``.
+    # uninstall old php7.3 packages
+    sudo apt-get --purge remove php7.3-common
 
 ## Explaining php-pear dependency
 
-`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.3.  Installing `php-cli` pulls `php7.3-cli` that will install `/usr/bin/php7.3` and registers it as alternative with highest (`73`) priority to provide `/usr/bin/php`.
+`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.4.  Installing `php-cli` pulls `php7.4-cli` that will install `/usr/bin/php7.4` and registers it as alternative with highest (`74`) priority to provide `/usr/bin/php`.
 
 Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts locally using command line.  I could recommend two approaches:
 
 1. Rewriting those scripts to specify required version, e.g. changing `php <script>` to `php5.6 <script>`, or
 2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version: a) switch to specific version `update-alternatives --set php /usr/bin/php5.6` or b) `update-alternatives --config php` configure the version by hand 
 
-## Why is `php7.3-cli` always installed?
+## Why is `php7.4-cli` always installed?
 
 There are two possible causes:
 
-1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.5 or PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
+1. The default APT settings also installs recommended packages.  As `php-pear` recommends `php-cli` it gets pulled by default even if you are installing PHP 5.6 packages.  Use `--no-install-recommends` to prevent this.
 2. The real packages has always precedence over virtual.  Thus although `php5.6-json` Provides `php-json`, the real `php-json` package is pulled by default.  This might happen when installing `php-memcached` package that Depends (has to depend) on `php-json`.  The workaround is to explicitly list the package providing virtual `php-json`, e.g. for PHP 5.6 you need to type: `apt-get install php5.6-json php-memcached`.
 
 ## Why does installing `php7.x` also install `libapache2-mod-php7.x`?
@@ -90,3 +106,61 @@ There are two possible causes:
 TL;DR: `apt-get install php7.x php7.x-fpm` or `apt-get install php php-fpm`.
 
 The `php7.x` package depends on one of the available web SAPIs (`libapache2-mod-php7.x | php7.x-fpm | php7.x-cgi`).  The APT dependency resolver installs the first listed package if the dependency is not satisfied by different package.  Therefore if you required different web SAPI (f.e. FPM), you must explicitly list it as a package to be installed, e.g. instead of `apt-get install php` you need to run `apt-get install php php-fpm`.  If you require specific PHP version you need to use versioned package names, e.g. `apt-get install php5.6 php5.6-fpm`.  Or just install the specific web SAPI without the dummy dependency package, e.g. to install PHP 7.3 FPM SAPI you need to run `apt-get install php7.3-fpm`.
+
+## Why are some packages named phpX.Y-<extension> and some php-<extension>?
+
+PHP extensions that are native (e.g. they come with the PHP sources) are built from the PHP X.Y sources and named phpX.Y-<extension>, f.e. `php7.4-sqlite3`:
+
+```
+Package: php7.4-sqlite3
+Source: php7.4
+Version: 7.4.3-1+0~20200220.11+debian10~1.gbpe23899
+Architecture: amd64
+Maintainer: Debian PHP Maintainers <team+pkg-php@tracker.debian.org>
+Installed-Size: 124
+Depends: php-common (>= 1:35), ucf, php7.4-common (= 7.4.3-1+0~20200220.11+debian10~1.gbpe23899), libc6 (>= 2.14), libsqlite3-0 (>= 3.14.0)
+Provides: php-pdo-sqlite, php-sqlite3, php7.4-pdo-sqlite
+Homepage: http://www.php.net/
+Priority: optional
+Section: php
+Filename: pool/main/p/php7.4/php7.4-sqlite3_7.4.3-1+0~20200220.11+debian10~1.gbpe23899_amd64.deb
+Size: 26888
+SHA256: 2d7e6e421995846d43fb6386a4a43a95804408294ffc6d49644c3910eff83022
+SHA1: 271d97a799ea179fec329c9d8a9534c74468a5ad
+MD5sum: 7119865f9cdb5f74efa96a4dc7e598c5
+Description: SQLite3 module for PHP
+ This package provides the SQLite3 module(s) for PHP.
+ .
+ PHP (recursive acronym for PHP: Hypertext Preprocessor) is a widely-used
+ open source general-purpose scripting language that is especially suited
+ for web development and can be embedded into HTML.
+Description-md5: 0f31b34a4e9ca17b4007ed38c7c98f2c
+```
+
+PHP extensions that come from PECL, e.g. are built externally, are named php-<extension> and they contain shared modules for all supported PHP versions and they properly declare **Provides:** field for every supported PHP version, f.e. `php-memcached`:
+
+```
+Package: php-memcached
+Version: 3.1.3+2.2.0-2+0~20191128.16+debian10~1.gbp5d60d1
+Architecture: amd64
+Maintainer: Debian PHP PECL Maintainers <team+php-pecl@tracker.debian.org>
+Installed-Size: 751
+Pre-Depends: php-common (>= 2:69~)
+Depends: php-igbinary, php-msgpack, ucf, phpapi-20190902 | phpapi-20180731 | phpapi-20170718 | phpapi-20160303 | phpapi-20151012 | phpapi-20131226, libc6 (>= 2.14), libmemcached11, libmemcachedutil2, libsasl2-2 (>= 2.1.27+dfsg), zlib1g (>= 1:1.1.4)
+Provides: php5.6-memcached, php7.0-memcached, php7.1-memcached, php7.2-memcached, php7.3-memcached, php7.4-memcached
+Homepage: http://pecl.php.net/package/memcached
+Priority: optional
+Section: php
+Filename: pool/main/p/php-memcached/php-memcached_3.1.3+2.2.0-2+0~20191128.16+debian10~1.gbp5d60d1_amd64.deb
+Size: 116960
+SHA256: c63552e63cf472faf90cce4754259ea6501c636886c8af4b79e250a5be7fc4a3
+SHA1: 4b58d8072f6504c649b2746e8bce33ebf020ce86
+MD5sum: 9c19f79d61df10ceeeda45b25b24f9ff
+Description-en: memcached extension module for PHP, uses libmemcached
+ Memcached is a caching daemon designed especially for dynamic web
+ applications to decrease database load by storing objects in memory.
+ .
+ This extension uses libmemcached library to provide API for
+ communicating with memcached servers.
+Description-md5: 8dd75c15765c7e1abc72767ad4d0eaba
+```
