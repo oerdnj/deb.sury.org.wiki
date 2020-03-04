@@ -1,4 +1,4 @@
-The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) personal package archive allows the installation of multiple PHP versions simultaneously; this currently includes PHP `5.6`, `7.0`, `7.1`, `7.2`, and `7.3`. With so many different versions of PHP, how do you call the one you want on a per-script basis, and how do you set one of them as your default? Let's find out!
+The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) personal package archive allows the installation of multiple PHP versions simultaneously; this currently includes PHP `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`. With so many different versions of PHP, how do you call the one you want on a per-script basis, and how do you set one of them as your default? Let's find out!
 
 ## Installation
 
