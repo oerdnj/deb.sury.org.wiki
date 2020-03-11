@@ -7,7 +7,7 @@ Generally, I do respond on both channels, but if you have anything more complica
 
 ## Code of Conduct
 
-Generally, a [Contributor Covenant Code of Conduct](https://www.contributor-covenant.org/version/2/0/code_of_conduct/) applies here.  Remember, I do this entirely on my free time and without any expectations from the users except of being polite to me and each other.  This is the only warning you will get and if you are [rude](https://twitter.com/oerdnj/status/1223583649020481536) towards me I will block you and most probably send you to fiery hell.  I don't **own** you anything.  That said, I must also say that most of the users and community around DEB.SURY.ORG are amazing people and [I love you](https://youtu.be/8Xq613zdjF4), but [I don't need you](https://youtu.be/df37unclIKs) :).
+Generally, a [Contributor Covenant Code of Conduct](https://www.contributor-covenant.org/version/2/0/code_of_conduct/) applies here.  Remember, I do this entirely on my free time and without any expectations from the users except of being polite to me and each other.  This is the only warning you will get and if you are [rude](https://twitter.com/oerdnj/status/1223583649020481536) towards me I will block you and most probably send you to fiery hell.  I don't **owe** you anything.  That said, I must also say that most of the users and community around DEB.SURY.ORG are amazing people and [I love you](https://youtu.be/8Xq613zdjF4), but [I don't need you](https://youtu.be/df37unclIKs) :).
 
 ## How to support this repository:
 
