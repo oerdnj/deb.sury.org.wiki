@@ -9,6 +9,16 @@ Generally, I do respond on both channels, but if you have anything more complica
 
 Generally, a [Contributor Covenant Code of Conduct](https://www.contributor-covenant.org/version/2/0/code_of_conduct/) applies here.  Remember, I do this entirely on my free time and without any expectations from the users except of being polite to me and each other.  This is the only warning you will get and if you are [rude](https://twitter.com/oerdnj/status/1223583649020481536) towards me I will block you and most probably send you to fiery hell.  I don't **owe** you anything.  That said, I must also say that most of the users and community around DEB.SURY.ORG are amazing people and [I love you](https://youtu.be/8Xq613zdjF4), but [I don't need you](https://youtu.be/df37unclIKs) :).
 
+## What to report in the issue tracker:
+
+When you are reporting an issue, please make sure that:
+
+* You first try to resolve the issue yourself
+* You use an appropriate issue template (Bug or Feature Request)
+* You fill-out the required details, the issue templates contains all the hints
+
+Please note that I can't possibly do any user support - I can't teach you the basics of system administration, configure your system or solve unrelated problems.  There are more appropriate forums for that like [Ask Ubuntu](https://askubuntu.com/), [Server Fault](https://serverfault.com/) or [Debian User Forum](http://forums.debian.net/).
+
 ## How to support this repository:
 
 * [Ondřej Surý](https://www.patreon.com/oerdnj) on Patreon
