@@ -4,6 +4,8 @@ Welcome to the deb.sury.org wiki, under active development (see [#282](https://g
 
 * [Frequently Asked Questions](Frequently-Asked-Questions)
 * [Compile PECL Modules](PECL-Installation)
+- [Upgrade PHP version to PHP 7.4 on Ubuntu
+](https://www.cloudbooklet.com/upgrade-php-version-to-php-7-4-on-ubuntu/)
 
 ## Usage
 
