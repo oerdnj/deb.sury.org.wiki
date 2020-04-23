@@ -22,7 +22,7 @@ Please note that I can't possibly do any user support - I can't teach you the ba
 ## How to support this repository:
 
 * [Ondřej Surý](https://www.patreon.com/oerdnj) on Patreon
-* Donate on (PayPal)[https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=ondrej%40sury%2eorg&lc=CZ&item_name=DEB%2eSURY%2eORG&item_number=DEB%2eSURY%2eORG&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted)
+* Donate on [PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=ondrej%40sury%2eorg&lc=CZ&item_name=DEB%2eSURY%2eORG&item_number=DEB%2eSURY%2eORG&currency_code=EUR&bn=PP%2dDonationsBF%3abtn_donate_SM%2egif%3aNonHosted)
 * Contact me for special requests (invoices, etc.)
 
 ## How to enable the DEB.SURY.ORG repository:
