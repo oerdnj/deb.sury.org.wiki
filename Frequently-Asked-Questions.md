@@ -108,7 +108,9 @@ This is even more straightforward, just install `phpX.Y-fpm` and change the sock
 Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts locally using command line.  I could recommend two approaches:
 
 1. Rewriting those scripts to specify required version, e.g. changing `php <script>` to `php5.6 <script>`, or
-2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version: a) switch to specific version `update-alternatives --set php /usr/bin/php5.6` or b) `update-alternatives --config php` configure the version by hand 
+2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version:
+   1. switch to specific version `update-alternatives --set php /usr/bin/php5.6`, or
+   1. `update-alternatives --config php` configure the version by hand 
 
 ## Why is `php7.4-cli` always installed?
 
