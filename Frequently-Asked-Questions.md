@@ -59,9 +59,9 @@ Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are sup
 
 ## Is systemd required?
 
-Only `systemd` package is required for `systemd-tmpfiles` binary.  Installing [systemd](https://packages.debian.org/unstable/systemd) package on the system has no effect as it does not replace `/sbin/init` and it makes the tools from `systemd` suite available to packages. This does not switch your `/sbin/init` to `systemd` (that's [systemd-sysv](https://packages.debian.org/unstable/systemd) job) nor it does start any extra services.
+The `systemd` package is only required for the `systemd-tmpfiles` binary.  Installing the [systemd](https://packages.debian.org/unstable/systemd) package on a system has no effect as it does not replace `/sbin/init` -- it merely makes the tools from `systemd` suite available to packages. This does not switch your `/sbin/init` to `systemd` (that's [systemd-sysv](https://packages.debian.org/unstable/systemd) job) nor it does start any extra services.
 
-I don’t believe extra 14MB makes a difference for systems with web server, PHP and usually a database.
+I don’t believe the extra 14MB makes a difference for systems with web server, PHP and usually a database.
 
 Be aware that using `apt --install-recommends` (default) might pull `systemd-sysv` package by default.  You can either install `systemd` with `apt install --no-install-recommends systemd` or use [APT Pinning](https://wiki.debian.org/AptConfiguration) to prevent `systemd-sysv` from installing.
 
