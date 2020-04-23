@@ -41,6 +41,8 @@ Please note that I can't possibly do any user support - I can't teach you the ba
 
 It's longer, thus the instructions live in a separate wiki article: [How to remove DEB.SURY.ORG](How-to-downgrade-to-stock-packages)
 
+**Security warning**: if you remove references to deb.sury.org packages from sources.list, make sure that the original Debian packages such as libraries and encryption tools are reinstalled. If this is not done, those packages will not get (security) updates.
+
 ## Supported distributions
 
 Generally, the packages for releases that reach End-Of-Life are removed very shortly, usually with the next package update.  Development releases are not supported, the packages are usually built shortly after the distribution first stable release.
