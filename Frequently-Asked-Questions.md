@@ -37,6 +37,10 @@ Please note that I can't possibly do any user support - I can't teach you the ba
     curl -sSL https://packages.sury.org/php/README.txt | sudo bash -x
     sudo apt update
 
+## How to remove the DEB.SURY.ORG repository:
+
+It's longer, thus the instructions live in a separate wiki article: [How to remove DEB.SURY.ORG](How-to-downgrade-to-stock-packages)
+
 ## Supported distributions
 
 Generally, the packages for releases that reach End-Of-Life are removed very shortly, usually with the next package update.  Development releases are not supported, the packages are usually built shortly after the distribution first stable release.
