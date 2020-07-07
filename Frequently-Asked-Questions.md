@@ -57,6 +57,10 @@ All releases during a [Standard Support](https://wiki.ubuntu.com/Releases).  Rel
 
 Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are supported.
 
+## I get "Hash Sum mismatch while apt update", what's wrong?
+
+The Debian APT repository is protected by Cloudflare Cache that significantly reduces the traffic received by the origin server (93% out of 4TB data served).  While I do flush cache using the API on all relevant files, the operation isn't atomic, and there's short time window where the files might be out of the sync, but usually this is quickly resolved.  Please don't fill a new issue unless you observe the error for more than 1 hour.
+
 ## Is systemd required?
 
 The `systemd` package is only required for the `systemd-tmpfiles` binary.  Installing the [systemd](https://packages.debian.org/unstable/systemd) package on a system has no effect as it does not replace `/sbin/init` -- it merely makes the tools from `systemd` suite available to packages. This does not switch your `/sbin/init` to `systemd` (that's [systemd-sysv](https://packages.debian.org/unstable/systemd) job) nor it does start any extra services.
