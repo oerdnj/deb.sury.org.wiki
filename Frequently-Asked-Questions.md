@@ -47,7 +47,7 @@ It's longer, thus the instructions live in a separate wiki article: [How to remo
 
 Generally, the packages for releases that reach End-Of-Life are removed very shortly, usually with the next package update.  Development releases are not supported, the packages are usually built shortly after the distribution first stable release.
 
-Anything not listed here is not supported.  It might or might not work.
+Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty and Debian 8 Jessie are not supported.**
 
 ### Ubuntu
 
