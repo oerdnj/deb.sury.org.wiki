@@ -49,6 +49,8 @@ Generally, the packages for releases that reach End-Of-Life are removed very sho
 
 Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty and Debian 8 Jessie are not supported.**
 
+Don't ask about the packages for unsupported distributions, they are gone.
+
 ### Ubuntu
 
 All releases during a [Standard Support](https://wiki.ubuntu.com/Releases).  Releases like [Ubuntu Trusty (14.04)](https://www.patreon.com/posts/private-ubuntu-30596045) that are covered only by [Extended Security Maintenance](https://wiki.ubuntu.com/Releases) are specifically not supported.
