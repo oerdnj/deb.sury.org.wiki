@@ -107,7 +107,9 @@ This is even more straightforward, just install `phpX.Y-fpm` and change the sock
     # uninstall old php7.3 packages
     sudo apt-get --purge remove php7.3-common
 
-## Explaining php-pear dependency
+## php-pear
+
+### Explaining php-pear dependencies
 
 `php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 7.4.  Installing `php-cli` pulls `php7.4-cli` that will install `/usr/bin/php7.4` and registers it as alternative with highest (`74`) priority to provide `/usr/bin/php`.
 
@@ -117,6 +119,14 @@ Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts 
 2. Use `update-alternatives` to switch `/usr/bin/php` to your desired PHP version:
    1. switch to specific version `update-alternatives --set php /usr/bin/php5.6`, or
    1. `update-alternatives --config php` configure the version by hand 
+
+### Installing php-pear on older versions of PHP
+
+To install `php-pear` on older, non-default versions you must also install the corresponding php-xml package, for example:
+```
+sudo apt install php7.3 php7.3-xml php-pear
+```
+for PHP 7.3.  This is because php-pear depends upon php-xml which corresponds to the default PHP version package (`php7.4-xml`) but the php-pear package cannot know which PHP version you intend to run.
 
 ## Why is `php7.4-cli` always installed?
 
