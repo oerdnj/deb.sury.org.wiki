@@ -47,10 +47,6 @@ It's longer, thus the instructions live in a separate wiki article: [How to remo
 
 Generally, the packages for releases that reach End-Of-Life are removed very shortly, usually with the next package update.  Development releases are not supported, the packages are usually built shortly after the distribution first stable release.
 
-Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial and Debian 8 Jessie are not supported.**
-
-Don't ask about the packages for unsupported distributions, they are gone.
-
 ### Ubuntu
 
 All releases during a [Standard Support](https://wiki.ubuntu.com/Releases).  Releases like [Ubuntu Trusty (14.04)](https://www.patreon.com/posts/private-ubuntu-30596045) that are covered only by [Extended Security Maintenance](https://wiki.ubuntu.com/Releases) are specifically not supported.
@@ -58,6 +54,28 @@ All releases during a [Standard Support](https://wiki.ubuntu.com/Releases).  Rel
 ### Debian
 
 Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are supported.
+
+### End-Of-Life Releases
+
+Debian 8 Jessie and Ubuntu 16.04 Xenial LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
+
+### Everything else
+
+Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial and Debian 8 Jessie are not supported in this repository.**
+
+Don't ask about the packages for unsupported distributions, they are gone.  I don't backup the old packages, I can't dig them up from some "archive".
+
+#### But it's "just a file"...
+
+No, it's never "just a file".  It's a security risk.  Security issues are regularly found in PHP releases and any "just a file" might accumulate a wealth of them.  That's OK, every software has bugs, and henceforth needs to be update on regular basis.
+
+It would be irresponsible to provide unmaintained packages just for "convenience".  It would also create additional burden on the maintainer of this repository because instead of "why the packages are not available" this would just generate questions like "why the package are not updated".
+
+It's not "just a file".
+
+#### But I "need that because my business"...
+
+Bummer, the date of end-of-life is well known several years ahead.  The end-of-life doesn't come as a support, you need to plan ahead.  If you business depends on it, you can get the packages for limited set of distributions from [PHP LTS by Freexian](https://php.freexian.com/).
 
 ## I get "Hash Sum mismatch while apt update", what's wrong?
 
