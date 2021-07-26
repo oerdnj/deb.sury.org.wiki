@@ -18,4 +18,3 @@ Welcome to the deb.sury.org wiki, under active development (see [#282](https://g
 
 ## Repository
 The repository of deb.sury.org php packages is hosted at https://salsa.debian.org/php-team/php
-Github repository mirror available at https://github.com/pkg-php/php
