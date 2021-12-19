@@ -1,11 +1,11 @@
-The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) personal package archive allows the installation of multiple PHP versions simultaneously; this currently includes PHP `5.6`, `7.0`, `7.1`, `7.2`, `7.3` and `7.4`. With so many different versions of PHP, how do you call the one you want on a per-script basis, and how do you set one of them as your default? Let's find out!
+The [`ppa:ondrej/php`](https://launchpad.net/~ondrej/+archive/ubuntu/php) personal package archive allows the installation of multiple PHP versions simultaneously; this currently includes PHP `5.6`, `7.0`, `7.1`, `7.2`, `7.3`, `7.4`, `8.0` and `8.1`. With so many different versions of PHP, how do you call the one you want on a per-script basis, and how do you set one of them as your default? Let's find out!
 
 ## Installation
 
 Running the following will install the CLI SAPI of all available PHP versions:
 
 ```bash
-sudo apt install php5.6-cli php7.0-cli php7.1-cli php7.2-cli php7.3-cli
+sudo apt install php5.6-cli php7.0-cli php7.1-cli php7.2-cli php7.3-cli php7.4-cli php8.0-cli php8.1-cli
 ```
 
 ## Calling Specific Versions
@@ -14,7 +14,7 @@ Whenever a version of PHP is installed, its executable is available at `/usr/bin
 
 ## Setting Global Defaults
 
-Depending on which versions of PHP you have installed, `/usr/bin/php` will point to a different default version, but in this example, let's assume you have all versions of PHP installed: in this case version `7.1` will be the default. What this means is that the `/usr/bin/php` file is really a symbolic link to `/usr/bin/php7.1`. 
+Depending on which versions of PHP you have installed, `/usr/bin/php` will point to a different default version, but in this example, let's assume you have all versions of PHP up to 7.1 installed: in this case version `7.1` will be the default. What this means is that the `/usr/bin/php` file is really a symbolic link to `/usr/bin/php7.1`. 
 
 The question then becomes, how does one change this default? It is changed by using the `update-alternatives` command. First, let's list all available versions:
 
