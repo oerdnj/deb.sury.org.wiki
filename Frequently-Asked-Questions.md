@@ -97,6 +97,18 @@ If you want to go extra length because of your beliefs that `systemd` is source 
 
 The Debian repository is cached by Cloudflare, it saves me quite a lot of money.  Please don't mangle with **No-Cache** headers.  If you want to mirror the repository, please properly use [rsync](https://www.patreon.com/posts/use-rsync-luke-32563640) (<-- really read this) to minimize the traffic.  Using [debmirror](http://tracker.debian.org/debmirror) that use rsync as backend protocol and it can minimize the architectures mirrored is strongly recommended.  Mirorring armhf, arm64 or i386 packages when all you need is amd64 package is waste of money, electricity and bandwidth.
 
+## Install PHP package without `apache2` requirement
+
+There are currently 3 packages:
+
+Example:
+
+ - `phpX.Y`: Include apache2 package (includes cli)
+ - `phpX.Y-fpm`: PHP FPM only (includes cli)
+ - `phpX.Y-cli`: PHP CLI only
+
+So if you want to install PHP version without requirement installing `apache2` install `phpX.Y-cli` or `phpX.Y-fpm`.
+
 ## NGINX/Apache 2.4 with PHP-FPM
 
 This is even more straightforward, just install `phpX.Y-fpm` and change the socket path in your webserver configuration to `/run/php/php-fpm.sock` and copy the old configuration, f.e. for PHP 7.4:
