@@ -109,6 +109,8 @@ Example:
 
 So if you want to install PHP version without requirement installing `apache2` install `phpX.Y-cli` or `phpX.Y-fpm`.
 
+See also [Why does installing `php7.x` also install `libapache2-mod-php7.x`?](#why-does-installing-php7x-also-install-libapache2-mod-php7x)
+
 ## NGINX/Apache 2.4 with PHP-FPM
 
 This is even more straightforward, just install `phpX.Y-fpm` and change the socket path in your webserver configuration to `/run/php/php-fpm.sock` and copy the old configuration, f.e. for PHP 7.4:
