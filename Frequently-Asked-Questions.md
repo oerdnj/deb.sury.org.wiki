@@ -160,7 +160,7 @@ sudo apt install php7.3 php7.3-xml php-pear
 ```
 for PHP 7.3.  This is because php-pear depends upon php-xml which corresponds to the default PHP version package (`php7.4-xml`) but the php-pear package cannot know which PHP version you intend to run.
 
-## Why is `php7.4-cli` always installed?
+## Why is `php<default.version>-cli` always installed?
 
 There are two possible causes:
 
