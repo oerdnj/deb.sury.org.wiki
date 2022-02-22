@@ -75,7 +75,7 @@ It's not "just a file".
 
 #### But I "need that because my business"...
 
-Bummer, the date of end-of-life is well known several years ahead.  The end-of-life doesn't come as a support, you need to plan ahead.  If you business depends on it, you can get the packages for limited set of distributions from [PHP LTS by Freexian](https://php.freexian.com/).
+Bummer, the date of end-of-life is well known several years ahead.  The end-of-life doesn't come as a surprise, you need to plan ahead.  If your business depends on it, you can get the packages for limited set of distributions from [PHP LTS by Freexian](https://php.freexian.com/).
 
 ## I get "Hash Sum mismatch while apt update", what's wrong?
 
