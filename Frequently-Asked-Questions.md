@@ -230,3 +230,18 @@ Description-en: memcached extension module for PHP, uses libmemcached
  communicating with memcached servers.
 Description-md5: 8dd75c15765c7e1abc72767ad4d0eaba
 ```
+
+## I get an SSL Certificate Expired / Invalid Certificate Error
+
+Your system may have the "DST Root X3" Root certificate still enabled in it's ca-certificates, this certificate should be disabled as it is expired, @akaPipo [provided these instructions](https://github.com/oerdnj/deb.sury.org/issues/1729#issuecomment-1157442150)
+
+  1. run sudo dpkg-reconfigure ca-certificates
+  2. uncheck mozilla/DST_Root_CA_X3.crt
+  3. OK
+
+If problems persist you may also be missing the "ISRG Root X1" root certificate, in which case you should add that certificate
+
+  * [PEM from Letsencrypt](https://letsencrypt.org/certs/isrgrootx1.pem)
+
+you may need to add it manually to /etc/ca-certificates.conf and then run update-ca-certificates
+
