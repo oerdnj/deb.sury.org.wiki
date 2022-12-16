@@ -143,7 +143,7 @@ This is even more straightforward, just install `phpX.Y-fpm` and change the sock
 
 ### Explaining php-pear dependencies
 
-`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 8.1.  Installing `php-cli` pulls `php8.1-cli` that will install `/usr/bin/php8.1` and registers it as alternative with highest (`74`) priority to provide `/usr/bin/php`.
+`php-pear` and `pkg-php-tools` must depend on PHP CLI for default PHP version and that's PHP 8.2.  Installing `php-cli` pulls `php8.2-cli` that will install `/usr/bin/php8.2` and registers it as alternative with highest (`82`) priority to provide `/usr/bin/php`.
 
 Installing PHP CLI binary is mostly harmless unless you need to run PHP scripts locally using command line.  I could recommend two approaches:
 
