@@ -57,11 +57,11 @@ Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are sup
 
 ### End-Of-Life Releases
 
-Debian 8 Jessie, Ubuntu 16.04 Xenial LTS and Ubuntu 18.04 Bionic LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
+Debian 8 Jessie, Debian 9 Stretch, Ubuntu 16.04 Xenial LTS and Ubuntu 18.04 Bionic LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
 
 ### Everything else
 
-Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial, Ubuntu 18.04 Bionic and Debian 8 Jessie are not supported in this repository.**
+Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial, Ubuntu 18.04 Bionic, Debian 8 Jessie and Debian 9 Stretch are not supported in this repository.**
 
 Don't ask about the packages for unsupported distributions, they are gone.  I don't backup the old packages, I can't dig them up from some "archive".
 
