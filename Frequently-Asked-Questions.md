@@ -57,11 +57,11 @@ Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are sup
 
 ### End-Of-Life Releases
 
-Debian 8 Jessie and Ubuntu 16.04 Xenial LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
+Debian 8 Jessie, Ubuntu 16.04 Xenial LTS and Ubuntu 18.04 Bionic LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
 
 ### Everything else
 
-Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial and Debian 8 Jessie are not supported in this repository.**
+Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial, Ubuntu 18.04 Bionic and Debian 8 Jessie are not supported in this repository.**
 
 Don't ask about the packages for unsupported distributions, they are gone.  I don't backup the old packages, I can't dig them up from some "archive".
 
@@ -270,4 +270,3 @@ Another way to check if you have libraries remaining that need to be version fix
 Caveat: `php-common` appears to be installed and updated no matter what and has not been seen to be an issue.
 
 To double-check that you've covered everything, do a `php[version] -m` to list the modules installed before you start the removal, and compare with the `php[version] -m` list when you are finished - e.g. `php8.1 -m`.  This is also a good technique to compare during upgrading, e.g. `php7.4 -m` compared to `php8.1 -m` - make sure you've got everything installed for the new release.
-
