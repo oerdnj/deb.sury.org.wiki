@@ -49,7 +49,7 @@ Generally, the packages for releases that reach End-Of-Life are removed very sho
 
 ### Ubuntu
 
-All LTS releases during [Standard Support](https://wiki.ubuntu.com/Releases). Interim releases or releases like [Ubuntu Trusty (14.04)](https://www.patreon.com/posts/private-ubuntu-30596045) that are covered only by [Extended Security Maintenance](https://wiki.ubuntu.com/Releases) are specifically not supported.
+All LTS releases during [Standard Support](https://wiki.ubuntu.com/Releases). Interim (non-LTS) releases like [Ubuntu Lunar (23.04)](https://github.com/oerdnj/deb.sury.org/issues/1662) or releases like [Ubuntu Trusty (14.04)](https://www.patreon.com/posts/private-ubuntu-30596045) that are covered only by [Extended Security Maintenance](https://wiki.ubuntu.com/Releases) are specifically not supported.
 
 ### Debian
 
