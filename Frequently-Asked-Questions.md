@@ -57,11 +57,11 @@ Debian [LTS](https://wiki.debian.org/LTS), oldstable and stable releases are sup
 
 ### End-Of-Life Releases
 
-Debian 8 Jessie, Debian 9 Stretch, Ubuntu 16.04 Xenial LTS and Ubuntu 18.04 Bionic LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
+Debian 8 Jessie, Debian 9 Stretch, Debian 10 Buster, Ubuntu 16.04 Xenial LTS and Ubuntu 18.04 Bionic LTS are available as paid option from [PHP LTS by Freexian](https://php.freexian.com/) as a collaboration between [DEB.SURY.ORG](https://deb.sury.org) and [Freexian](https://www.freexian.com/).
 
 ### Everything else
 
-Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial, Ubuntu 18.04 Bionic, Debian 8 Jessie and Debian 9 Stretch are not supported in this repository.**
+Anything not listed here is not supported.  It might or might not work.  **Ubuntu 14.04 Trusty, Ubuntu 16.04 Xenial, Ubuntu 18.04 Bionic, Debian 8 Jessie, Debian 9 Stretch and Debian 10 Buster are not supported in this repository.**
 
 Don't ask about the packages for unsupported distributions, they are gone.  I don't backup the old packages, I can't dig them up from some "archive".
 
@@ -79,7 +79,7 @@ Bummer, the date of end-of-life is well known several years ahead.  The end-of-l
 
 ## I get "Hash Sum mismatch while apt update", what's wrong?
 
-The Debian APT repository is protected by Cloudflare Cache that significantly reduces the traffic received by the origin server (93% out of 4TB data served).  While I do flush cache using the API on all relevant files, the operation isn't atomic, and there's short time window where the files might be out of the sync, but usually this is quickly resolved.  Please don't fill a new issue unless you observe the error for more than 1 hour.
+The Debian APT repository is protected by CDN that significantly reduces the traffic received by the origin server (93% out of 4TB data served).  While I do flush cache using the API on all relevant files, the operation isn't atomic, and there's short time window where the files might be out of the sync, but usually this is quickly resolved.  Please don't fill a new issue unless you observe the error for more than 1 hour.
 
 ## Is systemd required?
 
@@ -95,7 +95,7 @@ If you want to go extra length because of your beliefs that `systemd` is source 
 
 ## Repository mirroring
 
-The Debian repository is cached by Cloudflare, it saves me quite a lot of money.  Please don't mangle with **No-Cache** headers.  If you want to mirror the repository, please properly use [rsync](https://www.patreon.com/posts/use-rsync-luke-32563640) (<-- really read this) to minimize the traffic.  Using [debmirror](http://tracker.debian.org/debmirror) that use rsync as backend protocol and it can minimize the architectures mirrored is strongly recommended.  Mirorring armhf, arm64 or i386 packages when all you need is amd64 package is waste of money, electricity and bandwidth.
+The Debian repository is cached by CDN, it saves me quite a lot of money.  Please don't mangle with **No-Cache** headers.  If you want to mirror the repository, please properly use [rsync](https://www.patreon.com/posts/use-rsync-luke-32563640) (<-- really read this) to minimize the traffic.  Using [debmirror](http://tracker.debian.org/debmirror) that use rsync as backend protocol and it can minimize the architectures mirrored is strongly recommended.  Mirorring armhf, arm64 or i386 packages when all you need is amd64 package is waste of money, electricity and bandwidth.
 
 ## Install PHP package without `apache2` requirement
 
